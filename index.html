@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -1346,6 +1345,122 @@
             box-shadow: 0 4px 10px rgba(139, 92, 246, 0.4);
         }
 
+        /* NOUVEAU PANEL D'ACCÉLÉRATION */
+        .speed-controls-panel {
+            position: fixed;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            width: 250px;
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: 12px;
+            border: 2px solid rgba(245, 158, 11, 0.8);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .speed-controls-header {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-align: center;
+            cursor: move;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .speed-controls-content {
+            padding: 15px;
+        }
+
+        .speed-control-group {
+            margin-bottom: 15px;
+        }
+
+        .speed-control-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            color: #fbbf24;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+
+        .speed-value {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fef3c7;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.9em;
+        }
+
+        .speed-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #374151;
+            outline: none;
+            -webkit-appearance: none;
+            margin-bottom: 5px;
+        }
+
+        .speed-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #f59e0b;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .speed-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .speed-btn {
+            padding: 10px;
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            text-align: center;
+        }
+
+        .speed-btn:hover {
+            background: linear-gradient(45deg, #d97706, #b45309);
+            transform: translateY(-2px);
+        }
+
+        .speed-btn.active {
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+            color: #000;
+        }
+
+        .speed-info {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.8em;
+            margin-top: 10px;
+            padding: 8px;
+            background: rgba(251, 191, 36, 0.1);
+            border-radius: 6px;
+        }
+
         @media (max-width: 480px) {
             .status-bar {
                 flex-direction: column;
@@ -1372,7 +1487,7 @@
                 height: 35px;
             }
             
-            .winners-panel, .monsters-panel, .contributors-panel, .attack-queue-panel, .audio-controls {
+            .winners-panel, .monsters-panel, .contributors-panel, .attack-queue-panel, .audio-controls, .speed-controls-panel {
                 position: relative;
                 top: auto;
                 right: auto;
@@ -1433,7 +1548,7 @@
                 <div class="attack-queue-bar" id="attackQueueBar">
                     <div class="queue-info">
                         <i class="fas fa-bullseye"></i>
-                        <span class="queue-speed">Vitesse: <span id="attackSpeed">Rapide</span></span>
+                        <span class="queue-speed">Vitesse: <span id="attackSpeed">Normal</span></span>
                     </div>
                     <div class="current-attacker" id="currentAttacker">Prêt à attaquer</div>
                     <div class="queue-info">
@@ -1585,6 +1700,42 @@
         <div class="queue-total" id="queueTotal">Total: 0 attaque(s)</div>
     </div>
 
+    <!-- NOUVEAU PANEL D'ACCÉLÉRATION -->
+    <div class="speed-controls-panel" id="speedControlsPanel">
+        <div class="speed-controls-header">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Contrôle de Vitesse</span>
+            <i class="fas fa-bolt"></i>
+        </div>
+        <div class="speed-controls-content">
+            <div class="speed-control-group">
+                <div class="speed-control-label">
+                    <span><i class="fas fa-fighter-jet"></i> Vitesse d'attaque</span>
+                    <span class="speed-value" id="attackSpeedValue">1x</span>
+                </div>
+                <input type="range" min="1" max="10" value="1" class="speed-slider" id="attackSpeedSlider">
+                <div class="speed-buttons">
+                    <button class="speed-btn" data-speed="1">1x</button>
+                    <button class="speed-btn active" data-speed="3">3x</button>
+                    <button class="speed-btn" data-speed="5">5x</button>
+                    <button class="speed-btn" data-speed="10">10x</button>
+                </div>
+            </div>
+            
+            <div class="speed-control-group">
+                <div class="speed-control-label">
+                    <span><i class="fas fa-sync-alt"></i> Animation des tirs</span>
+                    <span class="speed-value" id="animationSpeedValue">Normal</span>
+                </div>
+                <input type="range" min="1" max="5" value="3" class="speed-slider" id="animationSpeedSlider">
+            </div>
+            
+            <div class="speed-info">
+                <i class="fas fa-info-circle"></i> Ajustez la vitesse pour un gameplay plus rapide!
+            </div>
+        </div>
+    </div>
+
     <div class="library-panel" id="libraryPanel">
         <div class="library-header">
             <i class="fas fa-book"></i>
@@ -1662,7 +1813,10 @@
             lastSoundTime: {},
             masterVolume: 0.4,
             attackQueueDetailed: [],
-            maxMonsters: 20
+            maxMonsters: 20,
+            attackSpeedMultiplier: 1,
+            animationSpeed: 3,
+            isTurboMode: false
         };
 
         // CONFIGURATION DES MONSTRES
@@ -1759,7 +1913,13 @@
             libraryOverlay: document.getElementById('libraryOverlay'),
             spawnRandomMonsterBtn: document.getElementById('spawnRandomMonsterBtn'),
             removeRandomMonsterBtn: document.getElementById('removeRandomMonsterBtn'),
-            clearAllMonstersBtn: document.getElementById('clearAllMonstersBtn')
+            clearAllMonstersBtn: document.getElementById('clearAllMonstersBtn'),
+            // Nouveaux éléments pour le contrôle de vitesse
+            speedControlsPanel: document.getElementById('speedControlsPanel'),
+            attackSpeedSlider: document.getElementById('attackSpeedSlider'),
+            attackSpeedValue: document.getElementById('attackSpeedValue'),
+            animationSpeedSlider: document.getElementById('animationSpeedSlider'),
+            animationSpeedValue: document.getElementById('animationSpeedValue')
         };
 
         // ============================================================================
@@ -1776,7 +1936,8 @@
                 spin: new Audio('https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3'),
                 win: new Audio('https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3'),
                 notification: new Audio('https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3'),
-                buttonClick: new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3')
+                buttonClick: new Audio('https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3'),
+                turbo: new Audio('https://assets.mixkit.co/active_storage/sfx/215/215-preview.mp3')
             };
             
             Object.values(gameState.sounds).forEach(sound => {
@@ -1861,6 +2022,7 @@
         function initGame() {
             initAudio();
             initLibraryPanel();
+            initSpeedControls();
             
             createNewGame();
             initSymbols();
@@ -1905,11 +2067,9 @@
                 
                 const visualDamageRatio = Math.random() * 0.4 + 0.2;
                 
-                // Calculer la position avec un espacement approprié
                 const x = areaLeft + (col * enemySpacingX) + 30;
                 const y = areaTop + startY + (row * enemySpacingY);
                 
-                // Vérifier si cette position chevauche un autre monstre
                 const position = findValidPosition(x, y, newEnemies);
                 
                 newEnemies.push({
@@ -1982,11 +2142,9 @@
             while (attempts < maxAttempts) {
                 let collision = false;
                 
-                // Vérifier la collision avec les ennemis existants
                 for (const enemy of existingEnemies) {
                     const distance = Math.sqrt(Math.pow(enemy.x - newX, 2) + Math.pow(enemy.y - newY, 2));
                     
-                    // Distance minimale entre les monstres (80 pixels)
                     if (distance < 80) {
                         collision = true;
                         break;
@@ -1997,7 +2155,6 @@
                     return { x: newX, y: newY };
                 }
                 
-                // Essayer une nouvelle position aléatoire
                 const enemiesAreaRect = elements.enemiesArea.getBoundingClientRect();
                 const areaWidth = enemiesAreaRect.width - 80;
                 const areaHeight = enemiesAreaRect.height - 80;
@@ -2008,7 +2165,6 @@
                 attempts++;
             }
             
-            // Si on ne trouve pas de position valide, retourner la position originale
             return { x: x, y: y };
         }
 
@@ -2056,7 +2212,6 @@
                 return;
             }
 
-            // Générer une position aléatoire qui ne chevauche pas les autres monstres
             const x = areaLeft + Math.random() * (areaWidth - 100);
             const y = areaTop + 30 + Math.random() * (areaHeight - 100);
             
@@ -2722,8 +2877,19 @@
                 
                 setTimeout(() => {
                     processAttackQueue();
-                }, 30);
-            }, 300);
+                }, getAttackDelay());
+            }, getProjectileDelay());
+        }
+
+        function getAttackDelay() {
+            if (gameState.isTurboMode) return 0;
+            return Math.max(10, 30 / gameState.attackSpeedMultiplier);
+        }
+
+        function getProjectileDelay() {
+            const baseDelay = 300;
+            const speedFactor = gameState.animationSpeed / 3;
+            return baseDelay / speedFactor;
         }
 
         function createProjectile(startX, startY, targetX, targetY) {
@@ -2740,7 +2906,7 @@
             const distanceX = targetX - startX;
             const distanceY = targetY - startY;
             const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
-            const duration = Math.min(300, distance * 1.5);
+            const duration = Math.min(300, distance * 1.5) / (gameState.animationSpeed / 3);
             
             const startTime = Date.now();
             
@@ -2779,7 +2945,7 @@
                 if (explosion.parentNode) {
                     explosion.parentNode.removeChild(explosion);
                 }
-            }, 400);
+            }, 400 / (gameState.animationSpeed / 3));
         }
 
         // ============================================================================
@@ -3073,6 +3239,92 @@
         }
 
         // ============================================================================
+        // FONCTIONS DE CONTRÔLE DE VITESSE
+        // ============================================================================
+
+        function initSpeedControls() {
+            if (elements.attackSpeedSlider) {
+                elements.attackSpeedSlider.value = gameState.attackSpeedMultiplier;
+                elements.attackSpeedValue.textContent = gameState.attackSpeedMultiplier + 'x';
+                
+                elements.attackSpeedSlider.addEventListener('input', (e) => {
+                    updateAttackSpeed(e.target.value);
+                });
+            }
+            
+            if (elements.animationSpeedSlider) {
+                elements.animationSpeedSlider.value = gameState.animationSpeed;
+                updateAnimationSpeedValue();
+                
+                elements.animationSpeedSlider.addEventListener('input', (e) => {
+                    updateAnimationSpeed(e.target.value);
+                });
+            }
+            
+            document.querySelectorAll('.speed-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const speed = parseInt(btn.dataset.speed);
+                    updateAttackSpeed(speed);
+                    elements.attackSpeedSlider.value = speed;
+                    
+                    document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    if (speed >= 5) {
+                        playSound('turbo');
+                        showNotification('⚡ Mode Turbo activé!');
+                    }
+                });
+            });
+            
+            updateAttackSpeedDisplay();
+        }
+
+        function updateAttackSpeed(speed) {
+            gameState.attackSpeedMultiplier = parseInt(speed);
+            elements.attackSpeedValue.textContent = speed + 'x';
+            updateAttackSpeedDisplay();
+            
+            if (speed >= 5) {
+                gameState.isTurboMode = true;
+                showNotification(`⚡ Vitesse d'attaque: ${speed}x`);
+            } else {
+                gameState.isTurboMode = false;
+            }
+        }
+
+        function updateAnimationSpeed(speed) {
+            gameState.animationSpeed = parseInt(speed);
+            updateAnimationSpeedValue();
+            
+            const speedLabels = ['Très Lent', 'Lent', 'Normal', 'Rapide', 'Très Rapide'];
+            const label = speedLabels[speed - 1] || 'Normal';
+            showNotification(`🎬 Animation: ${label}`);
+        }
+
+        function updateAnimationSpeedValue() {
+            const speedLabels = ['Très Lent', 'Lent', 'Normal', 'Rapide', 'Très Rapide'];
+            elements.animationSpeedValue.textContent = speedLabels[gameState.animationSpeed - 1] || 'Normal';
+        }
+
+        function updateAttackSpeedDisplay() {
+            const speedTexts = {
+                1: 'Lente',
+                2: 'Normale',
+                3: 'Rapide',
+                4: 'Très Rapide',
+                5: 'Turbo 1',
+                6: 'Turbo 2',
+                7: 'Turbo 3',
+                8: 'Turbo 4',
+                9: 'Turbo 5',
+                10: 'ULTRA TURBO'
+            };
+            
+            elements.attackSpeed.textContent = speedTexts[gameState.attackSpeedMultiplier] || 'Normale';
+        }
+
+        // ============================================================================
         // FONCTION DE NOTIFICATION
         // ============================================================================
 
@@ -3207,7 +3459,7 @@
             let xOffset = 0;
             let yOffset = 0;
 
-            const header = element.querySelector('.winners-header, .monsters-header, .contributors-header, .attack-queue-header, .audio-header, .library-header');
+            const header = element.querySelector('.winners-header, .monsters-header, .contributors-header, .attack-queue-header, .audio-header, .library-header, .speed-controls-header');
             if (header) {
                 header.addEventListener('mousedown', dragStart);
                 header.addEventListener('touchstart', dragStart);
@@ -3281,6 +3533,7 @@
             makeDraggable(elements.audioControls);
             makeDraggable(elements.attackQueuePanel);
             makeDraggable(elements.libraryPanel);
+            makeDraggable(elements.speedControlsPanel);
         });
     </script>
 </body>
