@@ -1,12 +1,10 @@
 
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Space Invader - Édition Multicolore</title>
+    <title>Space Invader - Édition Mobile</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -24,13 +22,13 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 10px;
             cursor: default;
         }
 
         .game-container {
             width: 100%;
-            max-width: 1200px;
+            max-width: 600px;
             display: flex;
             flex-direction: column;
             gap: 20px;
@@ -38,8 +36,8 @@
 
         .status-bar {
             background: rgba(0, 0, 0, 0.8);
-            border-radius: 15px;
-            padding: 15px 25px;
+            border-radius: 12px;
+            padding: 15px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -47,7 +45,9 @@
             background-clip: padding-box;
             position: relative;
             backdrop-filter: blur(10px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .status-bar::before {
@@ -58,7 +58,7 @@
             right: -2px;
             bottom: -2px;
             background: linear-gradient(45deg, #ff6b9d, #feca57, #4ecdc4, #9b59b6);
-            border-radius: 17px;
+            border-radius: 14px;
             z-index: -1;
             animation: borderGlow 3s linear infinite;
         }
@@ -71,33 +71,35 @@
         .coins-display {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
+            gap: 8px;
+            font-size: 1.4rem;
             font-weight: bold;
             color: #fbbf24;
         }
 
         .coins-display i {
-            font-size: 1.8rem;
+            font-size: 1.6rem;
         }
 
         .enemies-count {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 1.3rem;
+            gap: 8px;
+            font-size: 1.2rem;
             font-weight: bold;
             color: #fff;
         }
 
         .enemies-count i {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: #ef4444;
         }
 
         .controls {
             display: flex;
             gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         .control-btn {
@@ -109,12 +111,13 @@
             cursor: pointer;
             font-weight: bold;
             transition: all 0.3s;
-            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+            box-shadow: 0 3px 8px rgba(139, 92, 246, 0.3);
+            font-size: 1rem;
         }
 
         .control-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(139, 92, 246, 0.5);
+            box-shadow: 0 5px 12px rgba(139, 92, 246, 0.5);
         }
 
         .game-area {
@@ -125,14 +128,14 @@
 
         .game-field {
             background: rgba(0, 0, 0, 0.7);
-            border-radius: 15px;
+            border-radius: 12px;
             padding: 20px;
-            min-height: 500px;
+            min-height: 450px;
             border: 2px solid transparent;
             background-clip: padding-box;
             position: relative;
             backdrop-filter: blur(10px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
         }
 
         .game-field::before {
@@ -143,7 +146,7 @@
             right: -2px;
             bottom: -2px;
             background: linear-gradient(45deg, #4ecdc4, #1e90ff, #ff6b9d);
-            border-radius: 17px;
+            border-radius: 14px;
             z-index: -1;
             animation: borderGlow 4s linear infinite;
         }
@@ -153,7 +156,7 @@
             width: 100%;
             height: 350px;
             border: 2px dashed rgba(255, 255, 255, 0.3);
-            border-radius: 10px;
+            border-radius: 8px;
             background: rgba(30, 27, 75, 0.3);
             overflow: hidden;
             margin-bottom: 20px;
@@ -165,26 +168,26 @@
         }
 
         .enemy-icon {
-            width: 50px;
-            height: 50px;
+            width: 60px;
+            height: 60px;
             object-fit: contain;
             transition: transform 0.3s;
-            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
         }
 
         .health-bar {
-            width: 4rem;
-            height: 0.5rem;
+            width: 6rem;
+            height: 0.6rem;
             background: #4b5563;
-            border-radius: 0.25rem;
-            margin-top: 0.25rem;
+            border-radius: 0.2rem;
+            margin-top: 0.3rem;
             overflow: hidden;
         }
 
         .health-fill {
             height: 100%;
             background: #10b981;
-            border-radius: 0.25rem;
+            border-radius: 0.2rem;
             transition: width 0.3s;
         }
 
@@ -199,14 +202,14 @@
             height: 80px;
             object-fit: contain;
             animation: bounce 2s infinite;
-            filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.7));
+            filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.7));
         }
 
         .boss-health-bar {
-            width: 8rem;
-            height: 1rem;
+            width: 10rem;
+            height: 1.2rem;
             background: #4b5563;
-            border-radius: 0.5rem;
+            border-radius: 0.4rem;
             margin-top: 0.5rem;
             overflow: hidden;
         }
@@ -214,7 +217,7 @@
         .boss-health-fill {
             height: 100%;
             background: #ef4444;
-            border-radius: 0.5rem;
+            border-radius: 0.4rem;
             transition: width 0.3s;
         }
 
@@ -229,11 +232,11 @@
         }
 
         .ship-icon {
-            width: 80px;
-            height: 80px;
+            width: 70px;
+            height: 70px;
             object-fit: contain;
             transition: transform 0.3s;
-            filter: drop-shadow(0 0 10px rgba(0, 150, 255, 0.8));
+            filter: drop-shadow(0 0 5px rgba(0, 150, 255, 0.8));
         }
 
         .target-indicator {
@@ -246,8 +249,8 @@
 
         .attack-queue-bar {
             background: rgba(0, 0, 0, 0.9);
-            border-radius: 10px;
-            padding: 12px 20px;
+            border-radius: 8px;
+            padding: 12px 18px;
             margin-bottom: 15px;
             border: 2px solid rgba(220, 38, 38, 0.7);
             display: flex;
@@ -265,7 +268,7 @@
             right: -2px;
             bottom: -2px;
             background: linear-gradient(45deg, #dc2626, #ea580c, #dc2626);
-            border-radius: 12px;
+            border-radius: 10px;
             z-index: -1;
             animation: borderGlow 2s linear infinite;
         }
@@ -275,18 +278,18 @@
             align-items: center;
             gap: 10px;
             font-weight: bold;
-            font-size: 1.1rem;
+            font-size: 1rem;
         }
 
         .queue-count {
             background: #dc2626;
             color: white;
             padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 1.2rem;
-            min-width: 50px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            min-width: 45px;
             text-align: center;
-            box-shadow: 0 0 10px rgba(220, 38, 38, 0.7);
+            box-shadow: 0 0 8px rgba(220, 38, 38, 0.7);
         }
 
         .current-attacker {
@@ -295,18 +298,18 @@
             font-weight: bold;
             text-align: center;
             flex-grow: 1;
-            text-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
+            text-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
             animation: attackerPulse 1.5s ease-in-out infinite;
         }
 
         @keyframes attackerPulse {
             0%, 100% { 
                 transform: scale(1);
-                text-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
+                text-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
             }
             50% { 
-                transform: scale(1.15);
-                text-shadow: 0 0 20px rgba(251, 191, 36, 1), 0 0 30px rgba(251, 191, 36, 0.5);
+                transform: scale(1.1);
+                text-shadow: 0 0 15px rgba(251, 191, 36, 1), 0 0 20px rgba(251, 191, 36, 0.5);
             }
         }
 
@@ -317,13 +320,13 @@
 
         .spin-container {
             background: rgba(0, 0, 0, 0.8);
-            border-radius: 15px;
+            border-radius: 12px;
             padding: 15px;
             border: 2px solid transparent;
             background-clip: padding-box;
             position: relative;
             backdrop-filter: blur(10px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
             margin-top: 10px;
         }
 
@@ -335,7 +338,7 @@
             right: -2px;
             bottom: -2px;
             background: linear-gradient(45deg, #f59e0b, #f97316, #fbbf24);
-            border-radius: 17px;
+            border-radius: 14px;
             z-index: -1;
             animation: borderGlow 3.5s linear infinite;
         }
@@ -346,7 +349,7 @@
             font-size: 1.3rem;
             font-weight: bold;
             color: #fbbf24;
-            text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+            text-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
             display: none;
         }
 
@@ -360,17 +363,17 @@
         }
 
         .symbol-wheel {
-            width: 60px;
-            height: 80px;
+            width: 55px;
+            height: 70px;
             background: linear-gradient(145deg, #2c3e50, #34495e);
             border-radius: 8px;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 1.8em;
+            font-size: 1.6em;
             font-weight: bold;
             color: #feca57;
-            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5), 0 5px 15px rgba(0, 0, 0, 0.3);
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.3);
             border: 2px solid #feca57;
             position: relative;
             overflow: hidden;
@@ -382,19 +385,19 @@
             background: linear-gradient(145deg, #ffd700, #ffed4e);
             color: #000;
             border-color: #ffd700;
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
         }
 
         @keyframes winPulse {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
+            50% { transform: scale(1.1); }
         }
 
         .symbol-image {
             width: 45px;
             height: 45px;
             object-fit: contain;
-            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
         }
 
         .spin-rewards-display {
@@ -408,7 +411,7 @@
         }
 
         .spin-rewards-title {
-            font-size: 1.1em;
+            font-size: 1em;
             font-weight: bold;
             color: #3b82f6;
             margin-bottom: 5px;
@@ -429,13 +432,13 @@
 
         .attack-controls {
             background: rgba(0, 0, 0, 0.8);
-            border-radius: 15px;
+            border-radius: 12px;
             padding: 20px;
             border: 2px solid transparent;
             background-clip: padding-box;
             position: relative;
             backdrop-filter: blur(10px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
         }
 
         .attack-controls::before {
@@ -446,7 +449,7 @@
             right: -2px;
             bottom: -2px;
             background: linear-gradient(45deg, #ec4899, #8b5cf6, #3730a3);
-            border-radius: 17px;
+            border-radius: 14px;
             z-index: -1;
             animation: borderGlow 3s linear infinite;
         }
@@ -454,7 +457,7 @@
         .attack-modes {
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 12px;
             margin-bottom: 20px;
             flex-wrap: wrap;
         }
@@ -464,26 +467,26 @@
             padding: 15px 20px;
             background: linear-gradient(to bottom right, #ec4899, #8b5cf6, #3730a3);
             color: white;
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: bold;
             border-radius: 12px;
             transition: all 0.3s;
             transform: scale(1);
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 12px rgba(236, 72, 153, 0.4);
             cursor: pointer;
-            min-width: 120px;
+            min-width: 110px;
             text-align: center;
         }
 
         .attack-mode:hover {
-            transform: scale(1.05);
+            transform: scale(1.03);
         }
 
         .attack-mode.active {
             border-color: white;
-            transform: scale(1.1);
-            box-shadow: 0 0 25px rgba(236, 72, 153, 0.8);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.8);
         }
 
         .mode-badge {
@@ -501,33 +504,33 @@
             font-weight: bold;
             font-size: 0.9rem;
             border: 2px solid white;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
 
         .mode-icon {
-            width: 60px;
-            height: 60px;
+            width: 55px;
+            height: 55px;
             object-fit: contain;
-            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
-            margin-bottom: 5px;
+            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
+            margin-bottom: 6px;
         }
 
         .mode-label {
-            font-size: 0.9rem;
+            font-size: 1rem;
         }
 
         .shoot-button {
             padding: 15px 40px;
             background: linear-gradient(to right, #dc2626, #ea580c);
             color: white;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: bold;
             border-radius: 12px;
             border: none;
             cursor: pointer;
             transition: all 0.3s;
             transform: scale(1);
-            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+            box-shadow: 0 5px 12px rgba(220, 38, 38, 0.4);
             position: relative;
             display: block;
             margin: 0 auto;
@@ -537,7 +540,7 @@
 
         .shoot-button:hover {
             background: linear-gradient(to right, #b91c1c, #c2410c);
-            transform: scale(1.05);
+            transform: scale(1.03);
         }
 
         .shoot-button:disabled {
@@ -552,8 +555,8 @@
             right: -10px;
             background: #3b82f6;
             color: white;
-            width: 25px;
-            height: 25px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -561,13 +564,13 @@
             font-weight: bold;
             font-size: 0.8rem;
             border: 2px solid white;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .auto-target-hint {
             text-align: center;
             color: #c4b5fd;
-            font-size: 0.9rem;
+            font-size: 1rem;
             margin-top: 10px;
             display: none;
         }
@@ -579,12 +582,12 @@
 
         @keyframes bounce {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-5px); }
         }
 
         @keyframes enemyZoom {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
+            50% { transform: scale(1.1); }
         }
 
         .shooting {
@@ -592,11 +595,11 @@
         }
 
         .targeted {
-            transform: scale(1.25);
+            transform: scale(1.15);
         }
 
         .boss-targeted {
-            transform: scale(1.1);
+            transform: scale(1.05);
         }
 
         .enemy-zooming {
@@ -609,26 +612,26 @@
 
         @keyframes shipMove {
             0%, 100% { transform: translateX(-50%) scale(1); }
-            25% { transform: translateX(calc(-50% - 15px)) scale(1.1); }
+            25% { transform: translateX(calc(-50% - 10px)) scale(1.05); }
             50% { transform: translateX(-50%) scale(1); }
-            75% { transform: translateX(calc(-50% + 15px)) scale(0.9); }
+            75% { transform: translateX(calc(-50% + 10px)) scale(0.95); }
         }
 
         .projectile {
             position: absolute;
-            width: 15px;
-            height: 15px;
+            width: 12px;
+            height: 12px;
             z-index: 10;
             pointer-events: none;
             border-radius: 50%;
             background: radial-gradient(circle, #ff4444 0%, #ff0000 70%);
-            box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+            box-shadow: 0 0 5px rgba(255, 0, 0, 0.8);
         }
 
         .explosion {
             position: absolute;
-            width: 50px;
-            height: 50px;
+            width: 40px;
+            height: 40px;
             pointer-events: none;
             z-index: 20;
             border-radius: 50%;
@@ -638,21 +641,21 @@
 
         @keyframes explosion {
             0% { transform: scale(0.5); opacity: 1; }
-            50% { transform: scale(1.2); opacity: 0.8; }
-            100% { transform: scale(1.5); opacity: 0; }
+            50% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.2); opacity: 0; }
         }
 
         .winners-panel {
             position: fixed;
-            top: 20px;
-            right: 20px;
-            width: 280px;
-            max-height: 400px;
+            top: 10px;
+            right: 10px;
+            width: 250px;
+            max-height: 350px;
             background: rgba(0, 0, 0, 0.9);
-            border-radius: 15px;
+            border-radius: 12px;
             border: 2px solid rgba(255, 215, 0, 0.5);
             backdrop-filter: blur(10px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
             overflow: hidden;
             z-index: 1000;
         }
@@ -662,13 +665,13 @@
             color: #000;
             padding: 12px;
             font-weight: bold;
-            font-size: 1.1em;
+            font-size: 1em;
             text-align: center;
             cursor: move;
         }
 
         .winners-list {
-            max-height: 340px;
+            max-height: 300px;
             overflow-y: auto;
             padding: 10px;
         }
@@ -677,8 +680,8 @@
             background: rgba(255, 255, 255, 0.05);
             padding: 10px;
             margin-bottom: 8px;
-            border-radius: 10px;
-            border-left: 4px solid #ffd700;
+            border-radius: 8px;
+            border-left: 3px solid #ffd700;
         }
 
         .winner-name {
@@ -695,95 +698,20 @@
 
         .winner-time {
             color: #9ca3af;
-            font-size: 0.75rem;
-            margin-top: 0.25rem;
-        }
-
-        .tikfinity-connection {
-            background: rgba(0, 0, 0, 0.8);
-            padding: 15px;
-            border-radius: 15px;
-            border: 2px solid rgba(255, 105, 180, 0.6);
-            backdrop-filter: blur(10px);
-            margin: 20px auto;
-            text-align: center;
-            max-width: 500px;
-            width: 90%;
-        }
-
-        .connection-status {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-
-        .status-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .status-dot.connected {
-            background: #4CAF50;
-            box-shadow: 0 0 10px #4CAF50;
-        }
-
-        .status-dot.disconnected {
-            background: #F44336;
-            box-shadow: 0 0 10px #F44336;
-        }
-
-        .status-dot.connecting {
-            background: #FF9800;
-            box-shadow: 0 0 10px #FF9800;
-            animation: pulse 1.5s infinite;
-        }
-
-        .connect-btn {
-            padding: 10px 20px;
-            margin: 5px;
-            font-size: 14px;
-            cursor: pointer;
-            border: none;
-            border-radius: 20px;
-            background: linear-gradient(45deg, #ff6b9d, #c44569);
-            color: #fff;
-            transition: all 0.3s ease;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-        }
-
-        .connect-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-        }
-
-        .connect-btn:disabled {
-            background: #555;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .connection-info {
-            font-size: 12px;
-            color: #feca57;
-            margin-top: 10px;
-            line-height: 1.4;
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
         }
 
         .monsters-panel {
             position: fixed;
-            bottom: 20px;
-            left: 20px;
-            width: 280px;
+            bottom: 10px;
+            left: 10px;
+            width: 250px;
             background: rgba(0, 0, 0, 0.9);
-            border-radius: 15px;
+            border-radius: 12px;
             border: 2px solid rgba(139, 92, 246, 0.7);
             backdrop-filter: blur(10px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
             overflow: hidden;
             z-index: 1000;
         }
@@ -793,7 +721,7 @@
             color: white;
             padding: 12px;
             font-weight: bold;
-            font-size: 1.1em;
+            font-size: 1em;
             text-align: center;
             cursor: move;
         }
@@ -803,14 +731,14 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
             padding: 15px;
-            max-height: 300px;
+            max-height: 250px;
             overflow-y: auto;
         }
 
         .monster-item {
             background: rgba(139, 92, 246, 0.2);
             border: 2px solid #8b5cf6;
-            border-radius: 10px;
+            border-radius: 8px;
             padding: 10px;
             text-align: center;
             cursor: pointer;
@@ -819,14 +747,14 @@
 
         .monster-item:hover {
             background: rgba(139, 92, 246, 0.4);
-            transform: scale(1.05);
+            transform: scale(1.03);
         }
 
         .monster-mini-icon {
-            width: 40px;
-            height: 40px;
+            width: 35px;
+            height: 35px;
             object-fit: contain;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
         .monster-info {
@@ -836,15 +764,15 @@
 
         .contributors-panel {
             position: fixed;
-            top: 20px;
-            left: 20px;
-            width: 320px;
-            max-height: 500px;
+            top: 10px;
+            left: 10px;
+            width: 280px;
+            max-height: 400px;
             background: rgba(0, 0, 0, 0.9);
-            border-radius: 15px;
+            border-radius: 12px;
             border: 2px solid rgba(59, 130, 246, 0.7);
             backdrop-filter: blur(10px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
             overflow: hidden;
             z-index: 1000;
         }
@@ -854,7 +782,7 @@
             color: white;
             padding: 12px;
             font-weight: bold;
-            font-size: 1.1em;
+            font-size: 1em;
             text-align: center;
             cursor: move;
             display: flex;
@@ -863,7 +791,7 @@
         }
 
         .contributors-list {
-            max-height: 400px;
+            max-height: 350px;
             overflow-y: auto;
             padding: 10px;
         }
@@ -872,8 +800,8 @@
             background: rgba(255, 255, 255, 0.05);
             padding: 10px;
             margin-bottom: 8px;
-            border-radius: 10px;
-            border-left: 4px solid #3b82f6;
+            border-radius: 8px;
+            border-left: 3px solid #3b82f6;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -914,7 +842,7 @@
             background: rgba(239, 68, 68, 0.8);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
             padding: 5px 10px;
             font-size: 0.8rem;
             cursor: pointer;
@@ -923,21 +851,21 @@
 
         .reset-contributors-btn:hover {
             background: rgba(239, 68, 68, 1);
-            transform: scale(1.05);
+            transform: scale(1.03);
         }
 
         .attack-queue-panel {
             position: fixed;
             top: 50%;
-            right: 20px;
+            right: 10px;
             transform: translateY(-50%);
-            width: 320px;
-            max-height: 500px;
+            width: 280px;
+            max-height: 400px;
             background: rgba(0, 0, 0, 0.95);
-            border-radius: 15px;
+            border-radius: 12px;
             border: 2px solid rgba(59, 130, 246, 0.8);
             backdrop-filter: blur(15px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
             overflow: hidden;
             z-index: 1000;
         }
@@ -947,7 +875,7 @@
             color: white;
             padding: 15px;
             font-weight: bold;
-            font-size: 1.2em;
+            font-size: 1.1em;
             text-align: center;
             cursor: move;
             display: flex;
@@ -956,7 +884,7 @@
         }
 
         .attack-queue-list {
-            max-height: 380px;
+            max-height: 320px;
             overflow-y: auto;
             padding: 15px;
         }
@@ -964,7 +892,7 @@
         .queue-item {
             background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(30, 64, 175, 0.1));
             border: 1px solid rgba(59, 130, 246, 0.3);
-            border-radius: 12px;
+            border-radius: 10px;
             padding: 12px 15px;
             margin-bottom: 10px;
             display: flex;
@@ -980,7 +908,7 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 4px;
+            width: 3px;
             height: 100%;
             background: linear-gradient(to bottom, #3b82f6, #1e40af);
         }
@@ -989,7 +917,7 @@
             background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.15));
             border-color: rgba(251, 191, 36, 0.5);
             transform: scale(1.02);
-            box-shadow: 0 5px 15px rgba(251, 191, 36, 0.3);
+            box-shadow: 0 4px 10px rgba(251, 191, 36, 0.3);
         }
 
         .queue-item.active::before {
@@ -1028,10 +956,10 @@
             background: rgba(59, 130, 246, 0.2);
             color: #60a5fa;
             padding: 8px 12px;
-            border-radius: 20px;
+            border-radius: 15px;
             font-weight: bold;
-            font-size: 1.1em;
-            min-width: 50px;
+            font-size: 1em;
+            min-width: 45px;
             text-align: center;
             border: 2px solid rgba(59, 130, 246, 0.5);
         }
@@ -1044,7 +972,7 @@
 
         .queue-empty {
             text-align: center;
-            padding: 30px 20px;
+            padding: 25px 20px;
             color: #9ca3af;
             font-style: italic;
         }
@@ -1080,14 +1008,14 @@
 
         .audio-controls {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 280px;
+            bottom: 10px;
+            right: 10px;
+            width: 250px;
             background: rgba(0, 0, 0, 0.9);
-            border-radius: 15px;
+            border-radius: 12px;
             border: 2px solid rgba(16, 185, 129, 0.7);
             backdrop-filter: blur(10px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
             overflow: hidden;
             z-index: 1000;
         }
@@ -1097,7 +1025,7 @@
             color: white;
             padding: 12px;
             font-weight: bold;
-            font-size: 1.1em;
+            font-size: 1em;
             text-align: center;
             cursor: move;
         }
@@ -1113,6 +1041,7 @@
             margin-bottom: 10px;
             color: #10b981;
             font-weight: bold;
+            font-size: 1em;
         }
 
         .volume-slider {
@@ -1126,12 +1055,12 @@
 
         .volume-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
             background: #10b981;
             cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .audio-toggle-btn {
@@ -1143,6 +1072,7 @@
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s;
+            font-size: 1em;
         }
 
         .audio-toggle-btn:hover {
@@ -1159,13 +1089,13 @@
             left: 50%;
             transform: translate(-50%, -50%);
             width: 90%;
-            max-width: 600px;
+            max-width: 550px;
             max-height: 80vh;
             background: rgba(0, 0, 0, 0.95);
-            border-radius: 15px;
+            border-radius: 12px;
             border: 2px solid rgba(139, 92, 246, 0.8);
             backdrop-filter: blur(15px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
             overflow: hidden;
             z-index: 10000;
             display: none;
@@ -1176,7 +1106,7 @@
             color: white;
             padding: 15px 20px;
             font-weight: bold;
-            font-size: 1.2em;
+            font-size: 1.1em;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -1187,7 +1117,7 @@
             background: none;
             border: none;
             color: white;
-            font-size: 1.2em;
+            font-size: 1.1em;
             cursor: pointer;
             padding: 5px;
             border-radius: 50%;
@@ -1216,7 +1146,7 @@
 
         .add-monster-form {
             display: grid;
-            grid-template-columns: 1fr 100px 100px;
+            grid-template-columns: 1fr 90px 90px;
             gap: 10px;
             align-items: end;
         }
@@ -1243,16 +1173,17 @@
             cursor: pointer;
             font-weight: bold;
             transition: all 0.3s;
+            font-size: 0.9em;
         }
 
         .add-monster-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
         }
 
         .existing-monsters {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 15px;
             margin-top: 15px;
         }
@@ -1260,7 +1191,7 @@
         .existing-monster-item {
             background: rgba(139, 92, 246, 0.1);
             border: 1px solid #8b5cf6;
-            border-radius: 10px;
+            border-radius: 8px;
             padding: 15px;
             text-align: center;
         }
@@ -1325,11 +1256,12 @@
             cursor: pointer;
             font-weight: bold;
             transition: all 0.3s;
+            font-size: 0.9em;
         }
 
         .library-action-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
         }
 
         .library-action-btn.reset-btn {
@@ -1338,24 +1270,24 @@
 
         .floating-library-btn {
             position: fixed;
-            bottom: 20px;
-            right: 320px;
-            width: 50px;
-            height: 50px;
+            bottom: 10px;
+            right: 270px;
+            width: 45px;
+            height: 45px;
             background: linear-gradient(45deg, #8b5cf6, #6366f1);
             color: white;
             border: none;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 1.2em;
-            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+            font-size: 1.1em;
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.4);
             transition: all 0.3s;
             z-index: 1000;
         }
 
         .floating-library-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.6);
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(139, 92, 246, 0.6);
         }
 
         .library-overlay {
@@ -1370,72 +1302,9 @@
             display: none;
         }
 
-        .special-attacks {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-
-        .special-attack-btn {
-            position: relative;
-            padding: 15px 25px;
-            background: linear-gradient(to bottom right, #3b82f6, #1e40af);
-            color: white;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 12px;
-            transition: all 0.3s;
-            transform: scale(1);
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
-            cursor: pointer;
-            min-width: 180px;
-            text-align: center;
-        }
-
-        .special-attack-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .special-attack-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: scale(1);
-        }
-
-        .special-attack-icon {
-            width: 50px;
-            height: 50px;
-            object-fit: contain;
-            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
-            margin-bottom: 8px;
-        }
-
-        .special-attack-label {
-            font-size: 1rem;
-            font-weight: bold;
-        }
-
-        .spawn-monster-btn {
-            background: linear-gradient(to bottom right, #10b981, #059669);
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
-        }
-
-        .area-attack-btn {
-            background: linear-gradient(to bottom right, #ef4444, #dc2626);
-            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
-        }
-
-        .remove-monster-btn {
-            background: linear-gradient(to bottom right, #8b5cf6, #6366f1);
-            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
-        }
-
         .attack-controls-grid {
             display: grid;
-            grid-template-columns: 1fr auto;
+            grid-template-columns: 1fr;
             gap: 20px;
             align-items: start;
         }
@@ -1449,19 +1318,38 @@
         .attack-modes-row {
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 12px;
         }
 
-        .special-attacks-column {
+        .monster-management {
             display: flex;
-            flex-direction: column;
-            gap: 15px;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
         }
 
-        @media (max-width: 768px) {
+        .monster-management-btn {
+            padding: 8px 15px;
+            background: linear-gradient(45deg, #8b5cf6, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .monster-management-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.4);
+        }
+
+        @media (max-width: 480px) {
             .status-bar {
                 flex-direction: column;
-                gap: 15px;
+                gap: 12px;
                 text-align: center;
             }
             
@@ -1470,13 +1358,13 @@
             }
             
             .attack-mode {
-                min-width: 100px;
+                min-width: 90px;
                 padding: 12px 15px;
             }
             
             .symbol-wheel {
-                width: 50px;
-                height: 70px;
+                width: 45px;
+                height: 60px;
             }
             
             .symbol-image {
@@ -1491,7 +1379,7 @@
                 bottom: auto;
                 left: auto;
                 width: 100%;
-                max-width: 500px;
+                max-width: 450px;
                 margin: 15px auto;
                 transform: none;
             }
@@ -1502,11 +1390,6 @@
                 right: auto;
                 margin: 10px auto;
                 display: block;
-            }
-
-            .special-attack-btn {
-                min-width: 140px;
-                padding: 10px 15px;
             }
 
             .attack-controls-grid {
@@ -1559,9 +1442,6 @@
                 </div>
 
                 <div class="spin-container">
-                    <div class="spin-header">
-                        <i class="fas fa-slot-machine"></i> MACHINE À SYMBOLES
-                    </div>
                     <div class="symbols-container" id="symbolsContainer"></div>
                     <div class="spin-rewards-display">
                         <div class="spin-rewards-title">🎰 GAINS SPIN</div>
@@ -1591,7 +1471,16 @@
                                     <div class="mode-label">10 coups</div>
                                 </div>
                             </button>
-                            <button class="attack-mode" id="attackMode100" data-attack-mode="500">
+                            <button class="attack-mode" id="attackMode100" data-attack-mode="100">
+                                <div class="mode-badge">x1.8</div>
+                                <div class="mode-content">
+                                    <img src="https://i.ibb.co/C5M6DHcS/IMG-7356-Photoroom.png" alt="100" class="mode-icon">
+                                    <div class="mode-label">100 coups</div>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="attack-modes-row">
+                            <button class="attack-mode" id="attackMode500" data-attack-mode="500">
                                 <div class="mode-badge">x2</div>
                                 <div class="mode-content">
                                     <img src="https://i.ibb.co/Kc4JWYkB/IMG-6231-Photoroom.png" alt="500" class="mode-icon">
@@ -1605,43 +1494,23 @@
                             <div class="attack-queue-badge" id="queueBadge" style="display: none;">0</div>
                         </button>
                     </div>
-
-                    <div class="special-attacks-column">
-                        <button class="special-attack-btn spawn-monster-btn" id="spawnMonsterBtn" data-action="spawn_monster">
-                            <div class="mode-content">
-                                <img src="https://i.ibb.co/DD3Ppryx/IMG-6223-Photoroom.png" alt="Spawn Monstre" class="special-attack-icon">
-                                <div class="special-attack-label">Spawn Monstre</div>
-                            </div>
-                        </button>
-                        <button class="special-attack-btn area-attack-btn" id="areaAttackBtn" data-action="area_attack">
-                            <div class="mode-content">
-                                <img src="https://i.ibb.co/359Tc6Sc/IMG-6225-Photoroom.png" alt="Attaque Zone" class="special-attack-icon">
-                                <div class="special-attack-label">Attaque Zone (-5 HP)</div>
-                            </div>
-                        </button>
-                        <button class="special-attack-btn remove-monster-btn" id="removeMonsterBtn" data-action="remove_monster">
-                            <div class="mode-content">
-                                <img src="https://i.ibb.co/VcgR1PLQ/IMG-6226-Photoroom.png" alt="Supprimer Monstre" class="special-attack-icon">
-                                <div class="special-attack-label">Supprimer Monstre</div>
-                            </div>
-                        </button>
-                    </div>
+                </div>
+                
+                <div class="monster-management">
+                    <button class="monster-management-btn" id="spawnRandomMonsterBtn">
+                        <i class="fas fa-plus"></i> Ajouter Monstre
+                    </button>
+                    <button class="monster-management-btn" id="removeRandomMonsterBtn">
+                        <i class="fas fa-minus"></i> Supprimer Monstre
+                    </button>
+                    <button class="monster-management-btn" id="clearAllMonstersBtn">
+                        <i class="fas fa-trash"></i> Vider Zone
+                    </button>
                 </div>
                 
                 <div class="auto-target-hint">
                     Le vaisseau cible automatiquement un ennemi aléatoire à chaque tir!
                 </div>
-            </div>
-        </div>
-
-        <div class="tikfinity-connection">
-            <div class="connection-status">
-                <span class="status-dot disconnected" id="statusDot"></span>
-                <span id="statusText">Déconnecté du serveur</span>
-            </div>
-            <button id="connectBtn" class="connect-btn">Se connecter au serveur</button>
-            <div class="connection-info">
-                💡 Configurez "Space Invader" dans TikFinity → Actions & Events → Third-party action
             </div>
         </div>
     </div>
@@ -1708,7 +1577,7 @@
         </div>
         <div class="attack-queue-list" id="attackQueueList">
             <div class="queue-empty">
-                <i class="fas fa-inbox" style="font-size: 2em; margin-bottom: 10px; display: block; opacity: 0.5;"></i>
+                <i class="fas fa-inbox" style="font-size: 1.5em; margin-bottom: 8px; display: block; opacity: 0.5;"></i>
                 Aucune attaque en attente<br>
                 <small>Cliquez sur ATTAQUER pour commencer!</small>
             </div>
@@ -1773,7 +1642,7 @@
             targetedEnemy: null,
             shootAnimation: false,
             winners: [],
-            playerName: 'Joueur', // Nom par défaut
+            playerName: 'Joueur',
             attackMode: 1,
             attackQueue: 0,
             isProcessingAttacks: false,
@@ -1784,11 +1653,6 @@
             spinRewards: 0,
             spinCount: 0,
             pityCounter: 0,
-            tikfinitySocket: null,
-            isTikFinityConnected: false,
-            currentAttacker: 'Joueur',
-            attackSpeed: 'Rapide',
-            attackDelay: 30,
             contributors: {},
             isDraggingShip: false,
             shipOffsetX: 0,
@@ -1798,7 +1662,7 @@
             lastSoundTime: {},
             masterVolume: 0.4,
             attackQueueDetailed: [],
-            maxMonsters: 30
+            maxMonsters: 20
         };
 
         // CONFIGURATION DES MONSTRES
@@ -1857,14 +1721,12 @@
             attackMode1: document.getElementById('attackMode1'),
             attackMode10: document.getElementById('attackMode10'),
             attackMode100: document.getElementById('attackMode100'),
+            attackMode500: document.getElementById('attackMode500'),
             queueBadge: document.getElementById('queueBadge'),
             symbolsContainer: document.getElementById('symbolsContainer'),
             spinRewardsAmount: document.getElementById('spinRewardsAmount'),
             pityCounter: document.getElementById('pityCounter'),
             pityCount: document.getElementById('pityCount'),
-            statusDot: document.getElementById('statusDot'),
-            statusText: document.getElementById('statusText'),
-            connectBtn: document.getElementById('connectBtn'),
             winnersPanel: document.getElementById('winnersPanel'),
             winnersList: document.getElementById('winnersList'),
             monstersPanel: document.getElementById('monstersPanel'),
@@ -1883,9 +1745,6 @@
             attackQueuePanel: document.getElementById('attackQueuePanel'),
             attackQueueList: document.getElementById('attackQueueList'),
             queueTotal: document.getElementById('queueTotal'),
-            spawnMonsterBtn: document.getElementById('spawnMonsterBtn'),
-            areaAttackBtn: document.getElementById('areaAttackBtn'),
-            removeMonsterBtn: document.getElementById('removeMonsterBtn'),
             libraryPanel: document.getElementById('libraryPanel'),
             libraryCloseBtn: document.getElementById('libraryCloseBtn'),
             newMonsterImage: document.getElementById('newMonsterImage'),
@@ -1897,114 +1756,11 @@
             importLibraryBtn: document.getElementById('importLibraryBtn'),
             resetLibraryBtn: document.getElementById('resetLibraryBtn'),
             floatingLibraryBtn: document.getElementById('floatingLibraryBtn'),
-            libraryOverlay: document.getElementById('libraryOverlay')
+            libraryOverlay: document.getElementById('libraryOverlay'),
+            spawnRandomMonsterBtn: document.getElementById('spawnRandomMonsterBtn'),
+            removeRandomMonsterBtn: document.getElementById('removeRandomMonsterBtn'),
+            clearAllMonstersBtn: document.getElementById('clearAllMonstersBtn')
         };
-
-        // ============================================================================
-        // FONCTIONS DE SAUVEGARDE ET CHARGEMENT
-        // ============================================================================
-
-        function saveMonstersLibrary() {
-            const monstersData = {
-                monstersConfig: monstersConfig,
-                bossConfig: bossConfig,
-                miniMonsterConfig: miniMonsterConfig,
-                symbolTypes: symbolTypes,
-                lastUpdate: Date.now()
-            };
-            localStorage.setItem('spaceInvaderMonstersLibrary', JSON.stringify(monstersData));
-            console.log('💾 Bibliothèque des monstres sauvegardée');
-        }
-
-        function loadMonstersLibrary() {
-            const savedLibrary = localStorage.getItem('spaceInvaderMonstersLibrary');
-            
-            if (savedLibrary) {
-                try {
-                    const loadedLibrary = JSON.parse(savedLibrary);
-                    
-                    if (loadedLibrary.monstersConfig && loadedLibrary.monstersConfig.length > 0) {
-                        monstersConfig = loadedLibrary.monstersConfig;
-                    }
-                    
-                    if (loadedLibrary.bossConfig) {
-                        bossConfig = loadedLibrary.bossConfig;
-                    }
-                    
-                    if (loadedLibrary.miniMonsterConfig) {
-                        miniMonsterConfig = loadedLibrary.miniMonsterConfig;
-                    }
-                    
-                    console.log('📂 Bibliothèque des monstres chargée');
-                    return true;
-                } catch (error) {
-                    console.error('❌ Erreur chargement bibliothèque:', error);
-                    return false;
-                }
-            }
-            return false;
-        }
-
-        function saveGameState() {
-            const gameStateToSave = {
-                enemies: gameState.enemies,
-                boss: gameState.boss,
-                coins: gameState.coins,
-                winners: gameState.winners,
-                playerName: gameState.playerName, // Sauvegarder le nom du joueur
-                attackMode: gameState.attackMode,
-                attackQueue: gameState.attackQueue,
-                symbols: gameState.symbols,
-                spinRewards: gameState.spinRewards,
-                spinCount: gameState.spinCount,
-                pityCounter: gameState.pityCounter,
-                contributors: gameState.contributors,
-                audioEnabled: gameState.audioEnabled,
-                masterVolume: gameState.masterVolume,
-                attackQueueDetailed: gameState.attackQueueDetailed,
-                currentAttacker: gameState.currentAttacker,
-                gameStarted: gameState.gameStarted
-            };
-            
-            localStorage.setItem('spaceInvaderGameState', JSON.stringify(gameStateToSave));
-            saveMonstersLibrary();
-            console.log('💾 État du jeu ET bibliothèque sauvegardés');
-        }
-
-        function loadGameState() {
-            const savedState = localStorage.getItem('spaceInvaderGameState');
-            
-            if (savedState) {
-                try {
-                    const loadedState = JSON.parse(savedState);
-                    
-                    gameState.enemies = loadedState.enemies || [];
-                    gameState.boss = loadedState.boss || null;
-                    gameState.coins = loadedState.coins || 0;
-                    gameState.winners = loadedState.winners || [];
-                    gameState.playerName = loadedState.playerName || 'Joueur'; // Charger le nom du joueur
-                    gameState.attackMode = loadedState.attackMode || 1;
-                    gameState.attackQueue = loadedState.attackQueue || 0;
-                    gameState.symbols = loadedState.symbols || [];
-                    gameState.spinRewards = loadedState.spinRewards || 0;
-                    gameState.spinCount = loadedState.spinCount || 0;
-                    gameState.pityCounter = loadedState.pityCounter || 0;
-                    gameState.contributors = loadedState.contributors || {};
-                    gameState.audioEnabled = loadedState.audioEnabled !== undefined ? loadedState.audioEnabled : true;
-                    gameState.masterVolume = loadedState.masterVolume || 0.4;
-                    gameState.attackQueueDetailed = loadedState.attackQueueDetailed || [];
-                    gameState.currentAttacker = loadedState.currentAttacker || gameState.playerName;
-                    gameState.gameStarted = loadedState.gameStarted || false;
-                    
-                    console.log('📂 État du jeu chargé');
-                    return true;
-                } catch (error) {
-                    console.error('❌ Erreur lors du chargement de l\'état du jeu:', error);
-                    return false;
-                }
-            }
-            return false;
-        }
 
         // ============================================================================
         // FONCTIONS AUDIO
@@ -2104,57 +1860,34 @@
 
         function initGame() {
             initAudio();
-            loadMonstersLibrary();
             initLibraryPanel();
             
-            const loaded = loadGameState();
-            
-            if (loaded && gameState.gameStarted) {
-                updateCoinsDisplay();
-                updateEnemiesCount();
-                updateAttackQueueDisplay();
-                renderEnemies();
-                renderBoss();
-                updateWinnersDisplay();
-                updateAttackQueueBar();
-                updateSpinRewardsDisplay();
-                updatePityCounterDisplay();
-                updateDetailedQueueDisplay();
-                updateSymbolsDisplay();
-                updateContributorsDisplay();
-                updateAudioButtonState();
-                
-                showNotification('📂 Partie précédente restaurée!');
-            } else {
-                createNewGame();
-                initSymbols();
-                updateSpinRewardsDisplay();
-                updatePityCounterDisplay();
-                initMonstersPanel();
-                updateContributorsDisplay();
-            }
+            createNewGame();
+            initSymbols();
+            updateSpinRewardsDisplay();
+            updatePityCounterDisplay();
+            initMonstersPanel();
+            updateContributorsDisplay();
             
             startShipMovement();
             startEnemyZoomEffect();
             initShipDragAndDrop();
             gameState.gameStarted = true;
             playSound('notification');
-            
-            saveGameState();
         }
 
         function createNewGame() {
             const enemiesAreaRect = elements.enemiesArea.getBoundingClientRect();
             const areaWidth = enemiesAreaRect.width - 80;
-            const areaHeight = enemiesAreaRect.height - 60;
+            const areaHeight = enemiesAreaRect.height - 80;
             const areaLeft = 0;
             const areaTop = 0;
 
             const newEnemies = [];
-            const enemiesPerRow = 7;
+            const enemiesPerRow = 4;
             const enemySpacingX = areaWidth / enemiesPerRow;
             const enemySpacingY = 80;
-            const startY = 30;
+            const startY = 20;
             
             let enemyIndex = 0;
             
@@ -2172,6 +1905,13 @@
                 
                 const visualDamageRatio = Math.random() * 0.4 + 0.2;
                 
+                // Calculer la position avec un espacement approprié
+                const x = areaLeft + (col * enemySpacingX) + 30;
+                const y = areaTop + startY + (row * enemySpacingY);
+                
+                // Vérifier si cette position chevauche un autre monstre
+                const position = findValidPosition(x, y, newEnemies);
+                
                 newEnemies.push({
                     id: i,
                     hp: monsterConfig.hp,
@@ -2179,8 +1919,8 @@
                     visualDamageRatio: visualDamageRatio,
                     reward: monsterConfig.reward,
                     image: monsterConfig.image,
-                    x: areaLeft + (col * enemySpacingX) + 30,
-                    y: areaTop + startY + (row * enemySpacingY),
+                    x: position.x,
+                    y: position.y,
                     alive: true,
                     isBoss: false
                 });
@@ -2194,7 +1934,7 @@
                 reward: bossConfig.reward,
                 image: bossConfig.image,
                 x: areaLeft + (areaWidth / 2) - 40,
-                y: areaTop + areaHeight - 120,
+                y: areaTop + areaHeight - 100,
                 alive: true,
                 isBoss: true
             };
@@ -2225,16 +1965,52 @@
             updateDetailedQueueDisplay();
             
             elements.playerShipContainer.style.left = '50%';
-            elements.playerShipContainer.style.bottom = '10px';
+            elements.playerShipContainer.style.bottom = '5px';
             elements.playerShipContainer.style.top = 'auto';
             elements.playerShipContainer.style.transform = 'translateX(-50%)';
-            
-            saveGameState();
         }
 
         // ============================================================================
         // FONCTIONS DES MONSTRES
         // ============================================================================
+
+        function findValidPosition(x, y, existingEnemies, maxAttempts = 50) {
+            let attempts = 0;
+            let newX = x;
+            let newY = y;
+            
+            while (attempts < maxAttempts) {
+                let collision = false;
+                
+                // Vérifier la collision avec les ennemis existants
+                for (const enemy of existingEnemies) {
+                    const distance = Math.sqrt(Math.pow(enemy.x - newX, 2) + Math.pow(enemy.y - newY, 2));
+                    
+                    // Distance minimale entre les monstres (80 pixels)
+                    if (distance < 80) {
+                        collision = true;
+                        break;
+                    }
+                }
+                
+                if (!collision) {
+                    return { x: newX, y: newY };
+                }
+                
+                // Essayer une nouvelle position aléatoire
+                const enemiesAreaRect = elements.enemiesArea.getBoundingClientRect();
+                const areaWidth = enemiesAreaRect.width - 80;
+                const areaHeight = enemiesAreaRect.height - 80;
+                
+                newX = Math.random() * (areaWidth - 60) + 30;
+                newY = Math.random() * (areaHeight - 90) + 30;
+                
+                attempts++;
+            }
+            
+            // Si on ne trouve pas de position valide, retourner la position originale
+            return { x: x, y: y };
+        }
 
         function initMonstersPanel() {
             elements.monstersGrid.innerHTML = '';
@@ -2251,7 +2027,7 @@
                 monsterItem.dataset.monsterIndex = index;
                 
                 monsterItem.innerHTML = `
-                    <img src="${monster.image}" alt="Monstre" class="monster-mini-icon" onerror="this.src='https://via.placeholder.com/40/374151/9ca3af?text=?'">
+                    <img src="${monster.image}" alt="Monstre" class="monster-mini-icon" onerror="this.src='https://via.placeholder.com/30/374151/9ca3af?text=?'">
                     <div class="monster-info">
                         <div>HP: ${monster.hp.toLocaleString()}</div>
                         <div>💰: ${monster.reward}</div>
@@ -2269,7 +2045,7 @@
         function spawnMonster(monsterConfig) {
             const enemiesAreaRect = elements.enemiesArea.getBoundingClientRect();
             const areaWidth = enemiesAreaRect.width - 80;
-            const areaHeight = enemiesAreaRect.height - 60;
+            const areaHeight = enemiesAreaRect.height - 80;
             const areaLeft = 0;
             const areaTop = 0;
 
@@ -2280,8 +2056,11 @@
                 return;
             }
 
+            // Générer une position aléatoire qui ne chevauche pas les autres monstres
             const x = areaLeft + Math.random() * (areaWidth - 100);
             const y = areaTop + 30 + Math.random() * (areaHeight - 100);
+            
+            const position = findValidPosition(x, y, gameState.enemies.filter(e => e.alive));
 
             const visualDamageRatio = Math.random() * 0.4 + 0.2;
             
@@ -2292,8 +2071,8 @@
                 visualDamageRatio: visualDamageRatio,
                 reward: monsterConfig.reward,
                 image: monsterConfig.image,
-                x: x,
-                y: y,
+                x: position.x,
+                y: position.y,
                 alive: true,
                 isBoss: monsterConfig === bossConfig
             };
@@ -2303,8 +2082,6 @@
             updateEnemiesCount();
             showNotification(`🎯 ${monsterConfig === bossConfig ? 'BOSS' : 'Monstre'} apparu!`);
             playSound('notification');
-            
-            saveGameState();
         }
 
         function spawnRandomMonster() {
@@ -2346,8 +2123,6 @@
             updateEnemiesCount();
             showNotification('🗑️ Monstre supprimé!');
             playSound('notification');
-            
-            saveGameState();
         }
 
         function clearAllMonsters() {
@@ -2383,7 +2158,7 @@
                     enemyEl.innerHTML = `
                         <div class="enemy-content">
                             ${gameState.targetedEnemy === enemy.id ? '<i class="fas fa-crosshairs target-indicator"></i>' : ''}
-                            <img src="${enemy.image}" alt="Monstre" class="enemy-icon" onerror="this.src='https://via.placeholder.com/50/374151/9ca3af?text=?'">
+                            <img src="${enemy.image}" alt="Monstre" class="enemy-icon" onerror="this.src='https://via.placeholder.com/60/374151/9ca3af?text=?'">
                             <div class="health-bar">
                                 <div class="health-fill" style="width: ${(currentVisualHp / enemy.maxHp) * 100}%"></div>
                             </div>
@@ -2410,7 +2185,7 @@
                 
                 bossEl.innerHTML = `
                     <div class="boss-content">
-                        ${gameState.targetedEnemy === 'boss' ? '<i class="fas fa-crosshairs target-indicator" style="font-size: 3rem;"></i>' : ''}
+                        ${gameState.targetedEnemy === 'boss' ? '<i class="fas fa-crosshairs target-indicator" style="font-size: 2rem;"></i>' : ''}
                         <img src="${gameState.boss.image}" alt="Boss" class="boss-icon">
                         <div class="boss-health-bar">
                             <div class="boss-health-fill" style="width: ${(currentVisualHp / gameState.boss.maxHp) * 100}%"></div>
@@ -2509,7 +2284,7 @@
             
             container.innerHTML = monstersConfig.map((monster, index) => `
                 <div class="existing-monster-item">
-                    <img src="${monster.image}" alt="Monstre ${index + 1}" class="existing-monster-image" onerror="this.src='https://via.placeholder.com/60/374151/9ca3af?text=?'">
+                    <img src="${monster.image}" alt="Monstre ${index + 1}" class="existing-monster-image" onerror="this.src='https://via.placeholder.com/50/374151/9ca3af?text=?'">
                     <div class="existing-monster-info">
                         <div>HP: ${monster.hp}</div>
                         <div>💰: ${monster.reward}</div>
@@ -2553,7 +2328,6 @@
             };
             
             monstersConfig.push(newMonster);
-            saveMonstersLibrary();
             initMonstersPanel();
             refreshMonsterImages();
             showNotification('🎉 Nouveau monstre ajouté à la bibliothèque!');
@@ -2562,7 +2336,6 @@
         function updateMonsterImage(monsterIndex, newImageUrl) {
             if (monsterIndex >= 0 && monsterIndex < monstersConfig.length) {
                 monstersConfig[monsterIndex].image = newImageUrl;
-                saveMonstersLibrary();
                 refreshMonsterImages();
                 showNotification('✅ Image de monstre mise à jour!');
                 return true;
@@ -2573,7 +2346,6 @@
         function deleteMonster(index) {
             if (confirm('Êtes-vous sûr de vouloir supprimer ce monstre?')) {
                 monstersConfig.splice(index, 1);
-                saveMonstersLibrary();
                 updateExistingMonstersList();
                 refreshMonsterImages();
                 showNotification('🗑️ Monstre supprimé de la bibliothèque');
@@ -2583,7 +2355,6 @@
 
         function resetMonstersLibrary() {
             if (confirm('Êtes-vous sûr de vouloir réinitialiser la bibliothèque des monstres? Toutes les modifications seront perdues.')) {
-                localStorage.removeItem('spaceInvaderMonstersLibrary');
                 location.reload();
             }
         }
@@ -2637,7 +2408,6 @@
                             Object.assign(miniMonsterConfig, importedData.miniMonsterConfig);
                         }
                         
-                        saveMonstersLibrary();
                         initMonstersPanel();
                         refreshMonsterImages();
                         updateExistingMonstersList();
@@ -2739,8 +2509,6 @@
                 
                 shipContainer.style.transition = 'all 0.3s ease';
                 shipContainer.style.zIndex = '10';
-                
-                saveGameState();
             }
         }
 
@@ -2775,16 +2543,13 @@
         // ============================================================================
 
         function getCurrentAttackerName() {
-            // Si la file d'attaque détaillée n'est pas vide, prendre le nom du premier
             if (gameState.attackQueueDetailed.length > 0) {
                 return gameState.attackQueueDetailed[0].name;
             }
-            // Sinon utiliser l'attaquant courant
             return gameState.currentAttacker !== 'Prêt à attaquer' ? gameState.currentAttacker : gameState.playerName;
         }
 
         function queueAttack(userName = null) {
-            // Utiliser le nom fourni ou le nom du joueur par défaut
             const attackerName = userName || gameState.playerName;
             
             gameState.attackQueue += gameState.attackMode;
@@ -2803,8 +2568,6 @@
             if (!gameState.isProcessingAttacks) {
                 processAttackQueue();
             }
-            
-            saveGameState();
         }
 
         function addToDetailedQueue(attackerName, attackCount) {
@@ -2821,7 +2584,7 @@
             if (gameState.attackQueueDetailed.length === 0) {
                 elements.attackQueueList.innerHTML = `
                     <div class="queue-empty">
-                        <i class="fas fa-inbox" style="font-size: 2em; margin-bottom: 10px; display: block; opacity: 0.5;"></i>
+                        <i class="fas fa-inbox" style="font-size: 1.5em; margin-bottom: 8px; display: block; opacity: 0.5;"></i>
                         Aucune attaque en attente
                     </div>
                 `;
@@ -2900,7 +2663,6 @@
             setTimeout(() => {
                 const attackerName = getCurrentAttackerName();
                 
-                // Jouer le son quand un ennemi est touché
                 playSound('enemyHit', 100);
                 
                 if (randomTarget.id === 'boss') {
@@ -2960,172 +2722,8 @@
                 
                 setTimeout(() => {
                     processAttackQueue();
-                }, gameState.attackDelay);
-                
-                saveGameState();
+                }, 30);
             }, 300);
-        }
-
-        function queueAreaAttack(userName = null) {
-            // Utiliser le nom fourni ou le nom du joueur par défaut
-            const attackerName = userName || gameState.playerName;
-            
-            gameState.attackQueue += 1;
-            
-            if (gameState.attackQueueDetailed.length === 0) {
-                gameState.currentAttacker = attackerName;
-            }
-            
-            addToDetailedQueue(attackerName, 1);
-            
-            updateAttackQueueDisplay();
-            updateAttackQueueBar();
-            updateDetailedQueueDisplay();
-            playSound('shoot', 100);
-            
-            if (!gameState.isProcessingAttacks) {
-                processAreaAttack(attackerName);
-            }
-            
-            saveGameState();
-        }
-
-        function processAreaAttack(userName = null) {
-            const attackerName = userName || gameState.playerName;
-            
-            if (gameState.attackQueue <= 0) {
-                gameState.isProcessingAttacks = false;
-                return;
-            }
-            
-            gameState.isProcessingAttacks = true;
-            
-            const aliveEnemies = gameState.enemies.filter(e => e.alive);
-            const allTargets = gameState.boss && gameState.boss.alive ? [...aliveEnemies, gameState.boss] : aliveEnemies;
-            
-            if (allTargets.length === 0) {
-                gameState.attackQueue = 0;
-                updateAttackQueueDisplay();
-                updateAttackQueueBar();
-                gameState.isProcessingAttacks = false;
-                return;
-            }
-
-            elements.playerShip.classList.add('shooting');
-            
-            createAreaAttackEffect();
-            
-            setTimeout(() => {
-                let totalReward = 0;
-                let monstersDestroyed = 0;
-                
-                allTargets.forEach(target => {
-                    if (target.id === 'boss') {
-                        const newHp = gameState.boss.hp - 5;
-                        if (newHp <= 0) {
-                            totalReward += gameState.boss.reward;
-                            monstersDestroyed++;
-                            addWinner(attackerName, `BOSS vaincu (Zone) - ${gameState.boss.reward} pièces`, gameState.boss.reward, 'boss');
-                            gameState.boss.alive = false;
-                            gameState.boss.hp = 0;
-                            playSound('win');
-                        } else {
-                            gameState.boss.hp = newHp;
-                        }
-                    } else {
-                        gameState.enemies = gameState.enemies.map(enemy => {
-                            if (enemy.id === target.id) {
-                                const newHp = enemy.hp - 5;
-                                if (newHp <= 0) {
-                                    totalReward += enemy.reward;
-                                    monstersDestroyed++;
-                                    addWinner(attackerName, `Ennemi vaincu (Zone) - ${enemy.reward} pièces`, enemy.reward, 'enemy');
-                                    playSound('explosion', 100);
-                                    return { ...enemy, hp: 0, alive: false };
-                                }
-                                return { ...enemy, hp: newHp };
-                            }
-                            return enemy;
-                        });
-                    }
-                });
-                
-                if (totalReward > 0) {
-                    gameState.coins += totalReward;
-                    updateCoinsDisplay();
-                    showNotification(`💥 ${attackerName}: Attaque de zone! ${monstersDestroyed} monstre(s) détruit(s) - ${totalReward} pièces gagnées!`);
-                } else {
-                    showNotification(`💥 ${attackerName}: Attaque de zone! -5 HP à tous les monstres!`);
-                }
-                
-                updateEnemiesCount();
-                renderEnemies();
-                renderBoss();
-                
-                gameState.attackQueue--;
-                updateAttackQueueDisplay();
-                updateAttackQueueBar();
-                
-                if (gameState.attackQueueDetailed.length > 0) {
-                    gameState.attackQueueDetailed[0].attacks--;
-                    if (gameState.attackQueueDetailed[0].attacks <= 0) {
-                        gameState.attackQueueDetailed.shift();
-                        if (gameState.attackQueueDetailed.length > 0) {
-                            gameState.currentAttacker = gameState.attackQueueDetailed[0].name;
-                        } else {
-                            gameState.currentAttacker = 'Prêt à attaquer';
-                        }
-                    }
-                }
-                
-                updateDetailedQueueDisplay();
-                
-                elements.playerShip.classList.remove('shooting');
-                
-                spinAllSymbols(true);
-                
-                setTimeout(() => {
-                    processAttackQueue();
-                }, gameState.attackDelay);
-                
-                saveGameState();
-            }, 500);
-        }
-
-        function createAreaAttackEffect() {
-            const enemiesArea = elements.enemiesArea;
-            const effect = document.createElement('div');
-            effect.style.cssText = `
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: radial-gradient(circle, rgba(239,68,68,0.3) 0%, rgba(239,68,68,0) 70%);
-                animation: areaAttack 0.5s ease-out forwards;
-                z-index: 15;
-                pointer-events: none;
-            `;
-            
-            enemiesArea.appendChild(effect);
-            
-            if (!document.getElementById('areaAttackAnimation')) {
-                const style = document.createElement('style');
-                style.id = 'areaAttackAnimation';
-                style.textContent = `
-                    @keyframes areaAttack {
-                        0% { transform: scale(0.5); opacity: 1; }
-                        100% { transform: scale(1.5); opacity: 0; }
-                    }
-                `;
-                document.head.appendChild(style);
-            }
-            
-            setTimeout(() => {
-                if (effect.parentNode) {
-                    effect.parentNode.removeChild(effect);
-                }
-            }, 500);
         }
 
         function createProjectile(startX, startY, targetX, targetY) {
@@ -3172,8 +2770,8 @@
         function createExplosion(x, y) {
             const explosion = document.createElement('div');
             explosion.className = 'explosion';
-            explosion.style.left = `${x - 25}px`;
-            explosion.style.top = `${y - 25}px`;
+            explosion.style.left = `${x - 17}px`;
+            explosion.style.top = `${y - 17}px`;
             
             elements.enemiesArea.appendChild(explosion);
             
@@ -3337,7 +2935,6 @@
                 updateSpinRewardsDisplay();
                 updateCoinsDisplay();
                 
-                // Jouer le son des pièces quand quelqu'un gagne
                 if (spinReward > 0) {
                     playSound('coin', 200);
                 }
@@ -3347,12 +2944,9 @@
                 }
             }
             
-            // Jouer le son d'attaque de 10 si c'est une attaque de 10 coups
             if (gameState.attackMode === 10) {
                 playSound('attack10', 200);
             }
-            
-            saveGameState();
         }
 
         function updateSpinRewardsDisplay() {
@@ -3373,15 +2967,12 @@
             };
             gameState.winners.unshift(winner);
             
-            // CORRECTION : Toujours ajouter le contributeur avec le bon nom
             addContributorCoins(name, coins);
             updateWinnersDisplay();
             
             if (coins > 0) {
                 playSound('coin', 200);
             }
-            
-            saveGameState();
         }
 
         function addContributorCoins(name, coins) {
@@ -3391,8 +2982,6 @@
             
             gameState.contributors[name] += coins;
             updateContributorsDisplay();
-            
-            saveGameState();
         }
 
         function updateWinnersDisplay() {
@@ -3456,8 +3045,6 @@
                 updateContributorsDisplay();
                 showNotification("✅ Tableau des contributeurs réinitialisé!");
                 playSound('notification');
-                
-                saveGameState();
             }
         }
 
@@ -3465,7 +3052,6 @@
             if (name && name.trim() !== '') {
                 gameState.playerName = name.trim();
                 showNotification(`👤 Nom du joueur défini: ${gameState.playerName}`);
-                saveGameState();
             }
         }
 
@@ -3487,277 +3073,6 @@
         }
 
         // ============================================================================
-        // FONCTIONS TIKFINITY
-        // ============================================================================
-
-        function connectToTikFinity() {
-            if (gameState.isTikFinityConnected) return;
-            
-            updateTikFinityStatus('connecting', 'Connexion au serveur...');
-            elements.connectBtn.disabled = true;
-            elements.connectBtn.textContent = 'Connexion...';
-            
-            try {
-                gameState.tikfinitySocket = new WebSocket('ws://127.0.0.1:8832');
-                
-                gameState.tikfinitySocket.onopen = () => {
-                    console.log('✅ Connecté au serveur Space Invader');
-                    gameState.isTikFinityConnected = true;
-                    updateTikFinityStatus('connected', 'Connecté au serveur');
-                    elements.connectBtn.textContent = 'Déconnecter';
-                    elements.connectBtn.disabled = false;
-                    showNotification('✅ Connecté au serveur! Les actions TikFinity sont actives!');
-                    playSound('notification');
-                };
-                
-                gameState.tikfinitySocket.onmessage = (event) => {
-                    try {
-                        const message = JSON.parse(event.data);
-                        console.log('📨 Message reçu du serveur:', message);
-                        handleServerMessage(message);
-                    } catch (error) {
-                        console.error('❌ Erreur parsing message:', error);
-                    }
-                };
-                
-                gameState.tikfinitySocket.onclose = () => {
-                    console.log('🔌 Déconnecté du serveur');
-                    gameState.isTikFinityConnected = false;
-                    updateTikFinityStatus('disconnected', 'Déconnecté du serveur');
-                    elements.connectBtn.textContent = 'Se connecter';
-                    elements.connectBtn.disabled = false;
-                    setTimeout(connectToTikFinity, 5000);
-                };
-                
-                gameState.tikfinitySocket.onerror = (error) => {
-                    console.error('❌ Erreur WebSocket:', error);
-                    updateTikFinityStatus('disconnected', 'Serveur non disponible');
-                    elements.connectBtn.textContent = 'Se connecter';
-                    elements.connectBtn.disabled = false;
-                    showNotification('❌ Serveur non disponible. Lancez "npm start" d\'abord.');
-                };
-                
-            } catch (error) {
-                console.error('❌ Erreur connexion:', error);
-                updateTikFinityStatus('disconnected', 'Serveur non disponible');
-                elements.connectBtn.textContent = 'Se connecter';
-                elements.connectBtn.disabled = false;
-            }
-        }
-
-        function disconnectFromTikFinity() {
-            if (gameState.tikfinitySocket) {
-                gameState.tikfinitySocket.close();
-            }
-            gameState.isTikFinityConnected = false;
-            updateTikFinityStatus('disconnected', 'Déconnecté du serveur');
-            elements.connectBtn.textContent = 'Se connecter';
-        }
-
-        function updateTikFinityStatus(status, text) {
-            elements.statusDot.className = 'status-dot ' + status;
-            elements.statusText.textContent = text;
-        }
-
-        function handleServerMessage(message) {
-            console.log('🔄 Traitement du message:', message);
-            
-            try {
-                switch (message.type) {
-                    case 'add_attacks':
-                        handleTikFinityAttack(message.data);
-                        break;
-                        
-                    case 'set_attack_mode':
-                        handleSetAttackMode(message.data);
-                        break;
-                        
-                    case 'special_action':
-                        handleSpecialAction(message.data);
-                        break;
-                        
-                    case 'game_action':
-                        handleGameAction(message.data);
-                        break;
-                        
-                    case 'get_game_state':
-                        sendGameState();
-                        break;
-                        
-                    case 'connected':
-                        showNotification('✅ ' + (message.message || 'Connecté au serveur TikFinity'));
-                        break;
-                        
-                    default:
-                        console.log('Type de message non géré:', message.type);
-                        if (message.action) {
-                            handleSpecialAction(message);
-                        }
-                }
-            } catch (error) {
-                console.error('❌ Erreur traitement message:', error);
-            }
-        }
-
-        function handleSetAttackMode(data) {
-            const mode = data.mode || 1;
-            const userName = data.username || 'Système';
-            
-            if (setAttackMode(mode)) {
-                showNotification(`🎯 ${userName} a changé le mode d'attaque: x${mode}`);
-            }
-        }
-
-        function handleSpecialAction(data) {
-            const action = data.action;
-            const userName = data.username || 'Viewer';
-            const message = data.message || `Action ${action} déclenchée`;
-            
-            if (triggerSpecialAction(action, data)) {
-                showNotification(`🎮 ${userName}: ${message}`);
-            } else {
-                console.log('❌ Action spéciale non reconnue:', action);
-            }
-        }
-
-        function handleGameAction(data) {
-            const action = data.action;
-            const userName = data.username || 'Système';
-            
-            switch (action) {
-                case 'new_game':
-                    initGame();
-                    showNotification(`🔄 ${userName} a démarré une nouvelle partie`);
-                    break;
-                    
-                case 'spawn_monster':
-                    const monsterType = data.monster_type || 'random';
-                    if (monsterType === 'boss') {
-                        spawnMonster(bossConfig);
-                    } else if (monsterType === 'mini') {
-                        spawnMiniMonster();
-                    } else {
-                        spawnRandomMonster();
-                    }
-                    showNotification(`🎯 ${userName} a fait apparaître un monstre`);
-                    break;
-                    
-                case 'add_coins':
-                    const coins = data.coins || 100;
-                    gameState.coins += coins;
-                    updateCoinsDisplay();
-                    showNotification(`💰 ${userName} a ajouté ${coins} pièces`);
-                    break;
-            }
-        }
-
-        function handleTikFinityAttack(attackData) {
-            const userName = attackData.username || 'Viewer';
-            const attackCount = attackData.attackCount || 1;
-            const attackMode = attackData.attackMode || gameState.attackMode;
-            
-            console.log(`🎯 Traitement de ${attackCount} attaques (mode ${attackMode}) de ${userName}`);
-            
-            addAttacksWithMode(userName, attackCount, attackMode);
-        }
-
-        function setAttackMode(mode) {
-            const modes = {
-                1: elements.attackMode1,
-                10: elements.attackMode10,
-                500: elements.attackMode100
-            };
-            
-            if (modes[mode]) {
-                modes[mode].click();
-                showNotification(`🎯 Mode d'attaque changé: ${mode} coup(s)`);
-                return true;
-            }
-            return false;
-        }
-
-        function triggerSpecialAction(action, data = {}) {
-            const actions = {
-                'spawn_monster': () => spawnRandomMonster(),
-                'remove_monster': () => removeRandomMonster(),
-                'area_attack': () => queueAreaAttack(data.username || 'Viewer'),
-                'spawn_mini_monster': () => spawnMiniMonster(),
-                'clear_all_monsters': () => clearAllMonsters(),
-                'double_coins': () => activateDoubleCoins(),
-                'refresh_images': () => refreshMonsterImages(),
-                'new_game': () => initGame()
-            };
-            
-            if (actions[action]) {
-                actions[action]();
-                playSound('notification');
-                return true;
-            }
-            return false;
-        }
-
-        function addAttacksWithMode(userName, attackCount, attackMode = 1) {
-            console.log(`🎯 Ajout de ${attackCount} attaques (mode ${attackMode}) pour ${userName}`);
-            
-            const currentMode = gameState.attackMode;
-            
-            setAttackMode(attackMode);
-            
-            gameState.attackQueue += attackCount;
-            
-            if (gameState.attackQueueDetailed.length === 0) {
-                gameState.currentAttacker = userName;
-            }
-            
-            addToDetailedQueue(userName, attackCount);
-            
-            updateAttackQueueDisplay();
-            updateAttackQueueBar();
-            updateDetailedQueueDisplay();
-            
-            showNotification(`🎮 ${userName} envoie ${attackCount} attaque(s) (mode x${attackMode})!`);
-            playSound('notification');
-            
-            if (!gameState.isProcessingAttacks) {
-                processAttackQueue();
-            }
-            
-            if (currentMode !== attackMode) {
-                setTimeout(() => setAttackMode(currentMode), 100);
-            }
-            
-            saveGameState();
-        }
-
-        function getGameState() {
-            return {
-                coins: gameState.coins,
-                enemiesAlive: gameState.enemies.filter(e => e.alive).length + (gameState.boss && gameState.boss.alive ? 1 : 0),
-                attackQueue: gameState.attackQueue,
-                currentAttacker: gameState.currentAttacker,
-                attackMode: gameState.attackMode,
-                isConnected: gameState.isTikFinityConnected,
-                winnersCount: gameState.winners.length,
-                contributorsCount: Object.keys(gameState.contributors).length
-            };
-        }
-
-        function sendGameState() {
-            if (gameState.tikfinitySocket && gameState.isTikFinityConnected) {
-                const state = getGameState();
-                gameState.tikfinitySocket.send(JSON.stringify({
-                    type: 'game_state',
-                    data: state
-                }));
-            }
-        }
-
-        function activateDoubleCoins() {
-            showNotification('💰 Double des pièces activé pour 30 secondes!');
-            // Implémentez la logique du double des pièces ici
-        }
-
-        // ============================================================================
         // FONCTION DE NOTIFICATION
         // ============================================================================
 
@@ -3765,17 +3080,18 @@
             const notification = document.createElement('div');
             notification.style.cssText = `
                 position: fixed;
-                top: 20px;
+                top: 10px;
                 left: 50%;
                 transform: translateX(-50%);
                 background: linear-gradient(45deg, #4ecdc4, #44a08d);
                 color: white;
-                padding: 15px 25px;
-                border-radius: 10px;
+                padding: 12px 20px;
+                border-radius: 8px;
                 font-weight: bold;
                 z-index: 10000;
-                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
                 animation: slideInDown 0.5s ease;
+                font-size: 0.9em;
             `;
             notification.textContent = message;
             document.body.appendChild(notification);
@@ -3817,7 +3133,6 @@
         
         elements.refreshImagesButton.addEventListener('click', refreshMonsterImages);
         
-        // CORRECTION : Utiliser le nom du joueur pour les attaques manuelles
         elements.shootButton.addEventListener('click', () => queueAttack());
         
         elements.attackMode1.addEventListener('click', () => {
@@ -3825,9 +3140,9 @@
             elements.attackMode1.classList.add('active');
             elements.attackMode10.classList.remove('active');
             elements.attackMode100.classList.remove('active');
+            elements.attackMode500.classList.remove('active');
             elements.shootButton.innerHTML = '<i class="fas fa-crosshairs"></i> ATTAQUER (1 coup)';
             playSound('buttonClick');
-            saveGameState();
         });
         
         elements.attackMode10.addEventListener('click', () => {
@@ -3835,50 +3150,49 @@
             elements.attackMode10.classList.add('active');
             elements.attackMode1.classList.remove('active');
             elements.attackMode100.classList.remove('active');
+            elements.attackMode500.classList.remove('active');
             elements.shootButton.innerHTML = '<i class="fas fa-crosshairs"></i> ATTAQUER (10 coups)';
             playSound('buttonClick');
-            saveGameState();
         });
 
         elements.attackMode100.addEventListener('click', () => {
-            gameState.attackMode = 500;
+            gameState.attackMode = 100;
             elements.attackMode100.classList.add('active');
             elements.attackMode1.classList.remove('active');
             elements.attackMode10.classList.remove('active');
-            elements.shootButton.innerHTML = '<i class="fas fa-crosshairs"></i> ATTAQUER (500 coups)';
+            elements.attackMode500.classList.remove('active');
+            elements.shootButton.innerHTML = '<i class="fas fa-crosshairs"></i> ATTAQUER (100 coups)';
             playSound('buttonClick');
-            saveGameState();
         });
 
-        // CORRECTION : Utiliser le nom du joueur pour les actions spéciales
-        elements.spawnMonsterBtn.addEventListener('click', spawnRandomMonster);
-        elements.areaAttackBtn.addEventListener('click', () => queueAreaAttack());
-        elements.removeMonsterBtn.addEventListener('click', removeRandomMonster);
-
-        elements.connectBtn.addEventListener('click', () => {
-            if (gameState.isTikFinityConnected) {
-                disconnectFromTikFinity();
-            } else {
-                connectToTikFinity();
-            }
+        elements.attackMode500.addEventListener('click', () => {
+            gameState.attackMode = 500;
+            elements.attackMode500.classList.add('active');
+            elements.attackMode1.classList.remove('active');
+            elements.attackMode10.classList.remove('active');
+            elements.attackMode100.classList.remove('active');
+            elements.shootButton.innerHTML = '<i class="fas fa-crosshairs"></i> ATTAQUER (500 coups)';
             playSound('buttonClick');
         });
 
         elements.resetContributorsBtn.addEventListener('click', resetContributors);
 
-        // Ajout du bouton pour changer le nom
         elements.changeNameButton.addEventListener('click', promptPlayerName);
 
         if (elements.volumeSlider) {
             elements.volumeSlider.addEventListener('input', (e) => {
                 updateVolume(e.target.value);
-                saveGameState();
             });
         }
 
         if (elements.audioToggleBtn) {
             elements.audioToggleBtn.addEventListener('click', toggleAudio);
         }
+
+        // Gestion des boutons de gestion des monstres
+        elements.spawnRandomMonsterBtn.addEventListener('click', spawnRandomMonster);
+        elements.removeRandomMonsterBtn.addEventListener('click', removeRandomMonster);
+        elements.clearAllMonstersBtn.addEventListener('click', clearAllMonsters);
 
         // ============================================================================
         // DRAGGABLE PANELS
@@ -3959,7 +3273,6 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             initGame();
-            setTimeout(connectToTikFinity, 1000);
             
             // Rendre les panels draggables
             makeDraggable(elements.winnersPanel);
@@ -3969,16 +3282,6 @@
             makeDraggable(elements.attackQueuePanel);
             makeDraggable(elements.libraryPanel);
         });
-
-        window.addEventListener('beforeunload', () => {
-            saveGameState();
-        });
-
-        setInterval(() => {
-            if (gameState.gameStarted) {
-                saveGameState();
-            }
-        }, 30000);
     </script>
 </body>
 </html>
